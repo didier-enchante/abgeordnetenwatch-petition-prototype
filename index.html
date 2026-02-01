@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lobby-Fußabdruck – Petition | abgeordnetenwatch.de</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --aw-orange: #e85a3d;
+            --aw-orange-light: #f4704a;
+            --aw-dark: #1a1a2e;
+            --aw-blue: #2d3e50;
+            --aw-gray: #6b7280;
+            --aw-light-gray: #f3f4f6;
+            --aw-white: #ffffff;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--aw-light-gray);
+            color: var(--aw-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: var(--aw-white);
+            border-bottom: 1px solid #e5e7eb;
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--aw-dark);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--aw-orange);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            color: var(--aw-gray);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--aw-orange);
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 24px 20px;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            background: var(--aw-white);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--aw-gray);
+        }
+
+        .progress-count {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--aw-orange);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--aw-orange) 0%, var(--aw-orange-light) 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-goal {
+            font-size: 13px;
+            color: var(--aw-gray);
+            text-align: right;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--aw-dark) 0%, var(--aw-blue) 100%);
+            border-radius: 12px;
+            padding: 32px 24px;
+            margin-bottom: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Social Proof */
+        .social-proof {
+            background: #fef3f2;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--aw-dark);
+        }
+
+        .social-proof-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--aw-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .social-proof strong {
+            color: var(--aw-orange);
+        }
+
+        /* Form Section */
+        .form-section {
+            background: var(--aw-white);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .form-header-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--aw-orange);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .form-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .form-header p {
+            font-size: 13px;
+            color: var(--aw-gray);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--aw-dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--aw-orange);
+        }
+
+        .form-group input.error {
+            border-color: #ef4444;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 13px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: var(--aw-gray);
+        }
+
+        .checkbox-group input {
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--aw-orange);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--aw-orange) 0%, var(--aw-orange-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(232, 90, 61, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Collapsible Sections */
+        .details-section {
+            margin-top: 20px;
+        }
+
+        .collapsible {
+            background: var(--aw-white);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .collapsible-header {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--aw-dark);
+            transition: background 0.2s;
+        }
+
+        .collapsible-header:hover {
+            background: #f9fafb;
+        }
+
+        .collapsible-icon {
+            transition: transform 0.3s;
+        }
+
+        .collapsible.open .collapsible-icon {
+            transform: rotate(180deg);
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .collapsible.open .collapsible-content {
+            max-height: 500px;
+        }
+
+        .collapsible-inner {
+            padding: 0 20px 20px;
+            font-size: 14px;
+            color: var(--aw-gray);
+            line-height: 1.7;
+        }
+
+        /* Success Screen */
+        .success-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .success-screen.active {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--success) 0%, #34d399 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 40px;
+            color: white;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .success-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--aw-dark);
+        }
+
+        .success-subtitle {
+            font-size: 16px;
+            color: var(--aw-gray);
+            margin-bottom: 24px;
+        }
+
+        .signature-number {
+            display: inline-block;
+            background: #fef3f2;
+            color: var(--aw-orange);
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+
+        .email-notice {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 16px 20px;
+            border-radius: 8px;
+            text-align: left;
+            margin-bottom: 32px;
+        }
+
+        .email-notice strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #92400e;
+        }
+
+        .email-notice p {
+            font-size: 14px;
+            color: #a16207;
+            margin: 0;
+        }
+
+        /* Share Section */
+        .share-section {
+            margin-bottom: 32px;
+        }
+
+        .share-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--aw-gray);
+            margin-bottom: 16px;
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .share-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .share-whatsapp { background: #25d366; }
+        .share-twitter { background: #1da1f2; }
+        .share-facebook { background: #1877f2; }
+        .share-email { background: #6b7280; }
+        .share-link { background: var(--aw-orange); }
+
+        /* Impact Section */
+        .impact-section {
+            background: var(--aw-white);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .impact-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--aw-dark);
+        }
+
+        .impact-card {
+            background: var(--aw-light-gray);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .impact-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .impact-label {
+            font-size: 12px;
+            color: var(--aw-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .impact-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--aw-dark);
+        }
+
+        /* Email Preview */
+        .email-preview {
+            display: none;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .email-preview.active {
+            display: block;
+        }
+
+        .email-card {
+            background: var(--aw-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .email-header {
+            background: var(--aw-dark);
+            padding: 24px;
+            text-align: center;
+        }
+
+        .email-header .logo-icon {
+            margin: 0 auto;
+            width: 48px;
+            height: 48px;
+            font-size: 20px;
+        }
+
+        .email-body {
+            padding: 32px;
+            text-align: center;
+        }
+
+        .email-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--aw-orange) 0%, var(--aw-orange-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: white;
+        }
+
+        .email-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--aw-dark);
+            margin-bottom: 12px;
+        }
+
+        .email-text {
+            font-size: 15px;
+            color: var(--aw-gray);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .email-btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--aw-orange) 0%, var(--aw-orange-light) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .email-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 90, 61, 0.3);
+        }
+
+        .email-footer {
+            padding: 20px 32px;
+            background: var(--aw-light-gray);
+            font-size: 13px;
+            color: var(--aw-gray);
+            text-align: center;
+        }
+
+        /* Hide/Show */
+        .petition-screen {
+            display: block;
+        }
+
+        .petition-screen.hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 20px;
+            }
+
+            .share-buttons {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">aw</div>
+                <span>abgeordnetenwatch.de</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#">Frage stellen</a>
+                <a href="#">Parlamente</a>
+                <a href="#">Recherchen</a>
+                <a href="#">Kampagnen</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Petition Screen -->
+    <div id="petitionScreen" class="petition-screen">
+        <div class="container">
+            <!-- Progress -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-title">Unterschriften gesammelt</span>
+                    <span class="progress-count">25.624</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 85%"></div>
+                </div>
+                <div class="progress-goal">Ziel: 30.000 Unterschriften</div>
+            </div>
+
+            <!-- Hero -->
+            <div class="hero">
+                <h1>Lobby-Fußabdruck – jetzt per Gesetz!</h1>
+                <p>Mach Lobbyismus in der Politik sichtbar. Wir fordern einen verbindlichen Lobby-Fußabdruck für alle Gesetze.</p>
+            </div>
+
+            <!-- Social Proof -->
+            <div class="social-proof">
+                <div class="social-proof-icon">✓</div>
+                <div><strong>Maria aus München</strong> hat vor 2 Min. unterschrieben</div>
+            </div>
+
+            <!-- Form -->
+            <div class="form-section">
+                <div class="form-header">
+                    <div class="form-header-icon">✍️</div>
+                    <div>
+                        <h2>Jetzt unterschreiben</h2>
+                        <p>Füge deine Stimme hinzu – es dauert nur 30 Sekunden</p>
+                    </div>
+                </div>
+
+                <form id="petitionForm">
+                    <div class="form-group">
+                        <label for="vorname">Vorname *</label>
+                        <input type="text" id="vorname" name="vorname" placeholder="Dein Vorname">
+                        <div class="error-message">Bitte gib deinen Vornamen ein</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nachname">Nachname *</label>
+                        <input type="text" id="nachname" name="nachname" placeholder="Dein Nachname">
+                        <div class="error-message">Bitte gib deinen Nachnamen ein</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-Mail-Adresse *</label>
+                        <input type="email" id="email" name="email" placeholder="deine@email.de">
+                        <div class="error-message">Bitte gib eine gültige E-Mail-Adresse ein</div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Ja, ich möchte über diese und ähnliche Kampagnen informiert werden (optional)</label>
+                    </div>
+
+                    <button type="submit" class="btn">Petition unterschreiben →</button>
+                </form>
+            </div>
+
+            <!-- Collapsible Details -->
+            <div class="details-section">
+                <div class="collapsible">
+                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                        <span>📋 Vollständiger Petitionstext anzeigen</span>
+                        <span class="collapsible-icon">▼</span>
+                    </div>
+                    <div class="collapsible-content">
+                        <div class="collapsible-inner">
+                            Sehr geehrter Herr Bundesminister für Digitales und Staatsmodernisierung,<br><br>
+                            nur durch Transparenz in politischen Entscheidungsprozessen kann das dringend notwendige Vertrauen in die politischen Institutionen und die Demokratie gestärkt werden.<br><br>
+                            Ich fordere Sie daher auf, zügig einen Gesetzesentwurf für einen wirksamen Lobby-Fußabdruck vorzulegen und dafür zu sorgen, dass alle Interessen im Gesetzgebungsprozess sichtbar und nachvollziehbar werden.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collapsible">
+                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                        <span>❓ Warum ist das wichtig?</span>
+                        <span class="collapsible-icon">▼</span>
+                    </div>
+                    <div class="collapsible-content">
+                        <div class="collapsible-inner">
+                            Gesetze werden nicht nur von Politiker:innen ausgearbeitet, sondern oft auch von Lobbyist:innen beeinflusst. Ein Lobby-Fußabdruck macht diese Einflussnahme transparent – so können Bürger:innen nachvollziehen, wer an welchem Gesetz mitgewirkt hat.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="successScreen" class="success-screen">
+        <div class="container">
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-title">Unterschriften gesammelt</span>
+                    <span class="progress-count">25.625</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 85.4%"></div>
+                </div>
+                <div class="progress-goal">Ziel: 30.000 Unterschriften</div>
+            </div>
+
+            <div class="hero" style="background: linear-gradient(135deg, #065f46 0%, #10b981 100%);">
+                <div class="success-icon">✓</div>
+                <h1>Danke, <span id="userName">du</span>! 🎉</h1>
+                <p>Deine Stimme zählt für mehr Transparenz in der Politik.</p>
+            </div>
+
+            <div class="signature-number">Du bist Unterzeichner:in #25.625</div>
+
+            <div class="email-notice">
+                <strong>📧 Fast geschafft!</strong>
+                <p>Wir haben dir eine E-Mail geschickt. Bitte bestätige deine Unterschrift mit einem Klick.</p>
+            </div>
+
+            <div class="impact-section">
+                <div class="impact-title">Dein Impact</div>
+                <div class="impact-card">
+                    <div class="impact-label">Noch benötigt</div>
+                    <div class="impact-value">4.375 Unterschriften</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-label">Heute unterschrieben</div>
+                    <div class="impact-value">1.248 Menschen</div>
+                </div>
+            </div>
+
+            <div class="share-section">
+                <div class="share-title">Teile die Petition – jede Stimme zählt!</div>
+                <div class="share-buttons">
+                    <button class="share-btn share-whatsapp" onclick="share('whatsapp')" title="WhatsApp">💬</button>
+                    <button class="share-btn share-twitter" onclick="share('twitter')" title="Twitter">🐦</button>
+                    <button class="share-btn share-facebook" onclick="share('facebook')" title="Facebook">f</button>
+                    <button class="share-btn share-email" onclick="share('email')" title="E-Mail">✉️</button>
+                    <button class="share-btn share-link" onclick="share('link')" title="Link kopieren">🔗</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn" onclick="showEmailPreview()" style="max-width: 300px;">E-Mail-Vorschau anzeigen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Preview -->
+    <div id="emailPreview" class="email-preview">
+        <div class="container" style="padding-top: 40px;">
+            <div class="email-card">
+                <div class="email-header">
+                    <div class="logo-icon">aw</div>
+                </div>
+                <div class="email-body">
+                    <div class="email-icon">✍️</div>
+                    <div class="email-title">Fast geschafft!</div>
+                    <div class="email-text">
+                        Hallo <span id="emailUserName">du</span>,<br><br>
+                        bitte bestätige deine Unterschrift für die Petition<br>
+                        <strong>"Lobby-Fußabdruck – jetzt per Gesetz!"</strong>
+                    </div>
+                    <a href="#" class="email-btn">Unterschrift bestätigen →</a>
+                </div>
+                <div class="email-footer">
+                    abgeordnetenwatch.de · Für mehr Transparenz in der Politik<br>
+                    Du erhältst diese E-Mail, weil du die Petition unterschrieben hast.
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 24px;">
+                <button class="btn" onclick="backToSuccess()" style="max-width: 200px;">← Zurück</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form submission
+        document.getElementById('petitionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const vorname = document.getElementById('vorname');
+            const nachname = document.getElementById('nachname');
+            const email = document.getElementById('email');
+            
+            let isValid = true;
+            
+            // Reset errors
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+            document.querySelectorAll('input').forEach(el => el.classList.remove('error'));
+            
+            // Validate
+            if (!vorname.value.trim()) {
+                vorname.classList.add('error');
+                vorname.nextElementSibling.classList.add('show');
+                isValid = false;
+            }
+            
+            if (!nachname.value.trim()) {
+                nachname.classList.add('error');
+                nachname.nextElementSibling.classList.add('show');
+                isValid = false;
+            }
+            
+            if (!email.value.trim() || !email.value.includes('@')) {
+                email.classList.add('error');
+                email.nextElementSibling.classList.add('show');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Update success screen with user name
+                document.getElementById('userName').textContent = vorname.value;
+                document.getElementById('emailUserName').textContent = vorname.value;
+                
+                // Show success screen
+                document.getElementById('petitionScreen').classList.add('hidden');
+                document.getElementById('successScreen').classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+        });
+        
+        // Toggle collapsible sections
+        function toggleCollapsible(header) {
+            const collapsible = header.parentElement;
+            collapsible.classList.toggle('open');
+        }
+        
+        // Share buttons
+        function share(platform) {
+            const url = 'https://www.abgeordnetenwatch.de/kampagnen/petitionen/lobby-fussabdruck';
+            const text = 'Ich habe die Petition für einen Lobby-Fußabdruck unterschrieben! Mach mit:';
+            
+            switch(platform) {
+                case 'whatsapp':
+                    window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`);
+                    break;
+                case 'twitter':
+                    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`);
+                    break;
+                case 'facebook':
+                    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`);
+                    break;
+                case 'email':
+                    window.location.href = `mailto:?subject=Petitions-Unterschrift&body=${encodeURIComponent(text + '\n\n' + url)}`;
+                    break;
+                case 'link':
+                    navigator.clipboard.writeText(url);
+                    alert('Link kopiert!');
+                    break;
+            }
+        }
+        
+        // Show email preview
+        function showEmailPreview() {
+            document.getElementById('successScreen').classList.remove('active');
+            document.getElementById('emailPreview').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+        
+        // Back to success
+        function backToSuccess() {
+            document.getElementById('emailPreview').classList.remove('active');
+            document.getElementById('successScreen').classList.add('active');
+        }
+    </script>
+</body>
+</html>
